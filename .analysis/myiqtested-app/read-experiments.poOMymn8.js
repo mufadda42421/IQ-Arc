@@ -1,0 +1,1 @@
+function t(){if(typeof window>"u")return{};if(window.__smpExp)return window.__smpExp;if(typeof document>"u")return{};const e=document.cookie.match(/smp_exp=([^;]*)/);if(!e)return{};try{return JSON.parse(atob(decodeURIComponent(e[1])))}catch{return{}}}function r(e,n="control"){return t()[e]||n}function i(){return typeof window>"u"?!1:!!window.__smpExpPreview}export{r as g,i};

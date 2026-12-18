@@ -1,0 +1,81 @@
+﻿{
+  "evidenceId": "ev_a47a0b03b4761eca6d865da5a508a5b17ecfdfdf44c6b913d95e31bb077d7d7b",
+  "operation": "analyze_javascript_application",
+  "subject": {
+    "name": "myiqtested-app",
+    "digest": {
+      "sha256": "acd02329866a5aa657aa5c83fefc24271ca5e5ca5d468df9c399260944b394c6"
+    },
+    "local_path": "D:\\IQ test website\\.analysis\\myiqtested-app",
+    "format": "directory",
+    "architecture": null
+  },
+  "normalizedKeys": [
+    "input_path",
+    "format",
+    "root_artifact_sha256",
+    "inventory_manifest_id",
+    "inventory_graph_sha256",
+    "integrity_contradictions",
+    "graph",
+    "summary",
+    "statistics",
+    "limitations",
+    "semantic_graph"
+  ],
+  "graph": {
+    "schema": "JavaScriptApplicationGraph",
+    "nodeCount": 1633,
+    "edgeCount": 2319,
+    "rootNodeIds": [
+      "jag_node_432f74dac5cb6eb109d85906d3a1bff9fb6474d58fc2473292351a20dbaab79e"
+    ]
+  },
+  "semanticGraph": {
+    "schema": "JavaScriptSemanticRelationGraph",
+    "nodeCount": 61684
+  },
+  "limitationCount": 420,
+  "limitations": [
+    "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+    "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "Resource constraint during analyze_javascript_application: Expanded application relationships for form2.DW5Wb6eg.js exceed the parent's result budget; complete static facts were retained on the file node",
+    "Resource constraint during analyze_javascript_application: Expanded application relationships for form4.e9CEavp6.js exceed the parent's result budget; complete static facts were retained on the file node"
+  ],
+  "summary": {
+    "browser_windows": 0,
+    "explicit_web_preferences": 0,
+    "preload_entrypoints": 0,
+    "context_bridge_apis": 0,
+    "exposed_api_members": 0,
+    "ipc": {
+      "operations": 0,
+      "literal_channels": 0,
+      "dynamic_channel_operations": 0,
+      "renderer_transmissions": 0,
+      "renderer_listeners": 0,
+      "main_handlers": 0,
+      "paired_renderer_transmissions": 0,
+      "ambiguous_renderer_transmissions": 0,
+      "unpaired_literal_renderer_transmissions": 0
+    },
+    "sender_validation_observations": 0,
+    "utility_processes": 0,
+    "resolved_utility_entrypoints": 0,
+    "native_addon_bindings": 0,
+    "resolved_native_addon_bindings": 0
+  },
+  "statistics": {
+    "relevant_files": 293,
+    "nested_asar_containers": 0,
+    "text_bytes_read": 6397973,
+    "invalid_utf8_files": 0,
+    "parsed_javascript_files": 291,
+    "skipped_javascript_files": 0,
+    "visited_ast_nodes": 246352,
+    "findings": 1762,
+    "modules": 0,
+    "parse_failures": 0
+  }
+}

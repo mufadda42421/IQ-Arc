@@ -1,0 +1,1404 @@
+﻿{
+  "evidenceId": "ev_13365d9da53ee0233ce44f05a3e2301815e32518ad9e163faa0732df5da0937d",
+  "keyNodes": [
+    {
+      "kind": "storage",
+      "observations": [
+        {
+          "label": "miq_classic_trial_plan",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": "miq_classic_trial_plan",
+            "mechanism": "call:localStorage.removeItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "network endpoint",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "`/api/tests/${r}/score`",
+            "mechanism": "call:fetch",
+            "resolution": "partial"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence.",
+            "The request target is not an exact literal; the endpoint value retains the unresolved source expression."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "observations": [
+        {
+          "label": "session-storage",
+          "properties": {
+            "storage_kind": "session-storage",
+            "name": null,
+            "mechanism": "call:sessionStorage.setItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        },
+        {
+          "label": "session-storage",
+          "properties": {
+            "storage_kind": "session-storage",
+            "name": null,
+            "mechanism": "call:sessionStorage.setItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "IQ_VERBAL",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "IQ_VERBAL",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "E",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "E",
+            "mechanism": "call:fetch",
+            "resolution": "partial"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "complete",
+          "limitations": [
+            "The request target is not an exact literal; the endpoint value retains the unresolved source expression."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "observations": [
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.getItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        },
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.getItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        },
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.getItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        },
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.getItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "utm_medium",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "utm_medium",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "abstract_reasoning",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "abstract_reasoning",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "observations": [
+        {
+          "label": "session-storage",
+          "properties": {
+            "storage_kind": "session-storage",
+            "name": null,
+            "mechanism": "call:sessionStorage.getItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        },
+        {
+          "label": "session-storage",
+          "properties": {
+            "storage_kind": "session-storage",
+            "name": null,
+            "mechanism": "call:sessionStorage.getItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        },
+        {
+          "label": "session-storage",
+          "properties": {
+            "storage_kind": "session-storage",
+            "name": null,
+            "mechanism": "call:sessionStorage.getItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "c",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "c",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "n.href",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "n.href",
+            "mechanism": "call:fetch",
+            "resolution": "partial"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence.",
+            "The request target is not an exact literal; the endpoint value retains the unresolved source expression."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "card",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "card",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "verbal_reasoning",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "verbal_reasoning",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "utm_source",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "utm_source",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "_",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "_",
+            "mechanism": "call:fetch",
+            "resolution": "partial"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence.",
+            "The request target is not an exact literal; the endpoint value retains the unresolved source expression."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "observations": [
+        {
+          "label": "session-storage",
+          "properties": {
+            "storage_kind": "session-storage",
+            "name": null,
+            "mechanism": "call:sessionStorage.setItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "complete",
+          "limitations": []
+        },
+        {
+          "label": "session-storage",
+          "properties": {
+            "storage_kind": "session-storage",
+            "name": null,
+            "mechanism": "call:sessionStorage.setItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "complete",
+          "limitations": []
+        },
+        {
+          "label": "session-storage",
+          "properties": {
+            "storage_kind": "session-storage",
+            "name": null,
+            "mechanism": "call:sessionStorage.setItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "complete",
+          "limitations": []
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "network endpoint",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "`/api/tests/${r}/start`",
+            "mechanism": "call:fetch",
+            "resolution": "partial"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence.",
+            "The request target is not an exact literal; the endpoint value retains the unresolved source expression."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "observations": [
+        {
+          "label": "session-storage",
+          "properties": {
+            "storage_kind": "session-storage",
+            "name": null,
+            "mechanism": "call:sessionStorage.getItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "complete",
+          "limitations": []
+        },
+        {
+          "label": "session-storage",
+          "properties": {
+            "storage_kind": "session-storage",
+            "name": null,
+            "mechanism": "call:sessionStorage.getItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "complete",
+          "limitations": []
+        },
+        {
+          "label": "session-storage",
+          "properties": {
+            "storage_kind": "session-storage",
+            "name": null,
+            "mechanism": "call:sessionStorage.getItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "complete",
+          "limitations": []
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "observations": [
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.removeItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        },
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.removeItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        },
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.removeItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        },
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.removeItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        },
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.removeItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "observations": [
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.getItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "complete",
+          "limitations": []
+        },
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.getItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "complete",
+          "limitations": []
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "sid",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "sid",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "ref",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "ref",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "IQ_SPATIAL",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "IQ_SPATIAL",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "utm_campaign",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "utm_campaign",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "observations": [
+        {
+          "label": "miq_sdl",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": "miq_sdl",
+            "mechanism": "call:localStorage.getItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "complete",
+          "limitations": []
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "IQ_NUMERICAL",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "IQ_NUMERICAL",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "observations": [
+        {
+          "label": "session-storage",
+          "properties": {
+            "storage_kind": "session-storage",
+            "name": null,
+            "mechanism": "call:sessionStorage.removeItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        },
+        {
+          "label": "session-storage",
+          "properties": {
+            "storage_kind": "session-storage",
+            "name": null,
+            "mechanism": "call:sessionStorage.removeItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "observations": [
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.setItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "complete",
+          "limitations": []
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "E",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "E",
+            "mechanism": "call:navigator.sendBeacon",
+            "resolution": "partial"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "complete",
+          "limitations": [
+            "The request target is not an exact literal; the endpoint value retains the unresolved source expression."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "spatial_reasoning",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "spatial_reasoning",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "observations": [
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.setItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        },
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.setItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        },
+        {
+          "label": "local-storage",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": null,
+            "mechanism": "call:localStorage.setItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "IQ_TOTAL",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "IQ_TOTAL",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "network endpoint",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "`/api/tests/${r}/respond`",
+            "mechanism": "call:fetch",
+            "resolution": "partial"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence.",
+            "The request target is not an exact literal; the endpoint value retains the unresolved source expression."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "numerical_reasoning",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "numerical_reasoning",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "observations": [
+        {
+          "label": "s",
+          "properties": {
+            "endpoint_kind": "network",
+            "value": "s",
+            "mechanism": "call:e.get",
+            "interpretation": "candidate"
+          },
+          "state": "inferred",
+          "authority": "static-relationship-inference",
+          "coverage": "complete",
+          "limitations": [
+            "Static syntax does not prove that this relationship executes at runtime.",
+            "The unbound method-like argument is only a candidate; its receiver does not establish a network call."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "observations": [
+        {
+          "label": "miq_survey_answer",
+          "properties": {
+            "storage_kind": "local-storage",
+            "name": "miq_survey_answer",
+            "mechanism": "call:window.localStorage.setItem"
+          },
+          "state": "observed",
+          "authority": "ast-static-analysis",
+          "coverage": "partial",
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ]
+        }
+      ]
+    }
+  ],
+  "moduleExports": [
+    {
+      "module": "results-store.r27NDbgb.js",
+      "export": "a",
+      "local": "R"
+    },
+    {
+      "module": "track.XY3tG1Rm.js",
+      "export": "a",
+      "local": "ae"
+    },
+    {
+      "module": "track.XY3tG1Rm.js",
+      "export": "w",
+      "local": "le"
+    },
+    {
+      "module": "track.XY3tG1Rm.js",
+      "export": "f",
+      "local": "re"
+    },
+    {
+      "module": "iq-age-norm.CL36pwlo.js",
+      "export": "a",
+      "local": "c"
+    },
+    {
+      "module": "TestPageWrapper.DZMBT9io.js",
+      "export": "S",
+      "local": "br"
+    },
+    {
+      "module": "results-store.r27NDbgb.js",
+      "export": "e",
+      "local": "q"
+    },
+    {
+      "module": "track.XY3tG1Rm.js",
+      "export": "n",
+      "local": "de"
+    },
+    {
+      "module": "results-store.r27NDbgb.js",
+      "export": "b",
+      "local": "b"
+    },
+    {
+      "module": "track.XY3tG1Rm.js",
+      "export": "t",
+      "local": "y"
+    },
+    {
+      "module": "iq-age-norm.CL36pwlo.js",
+      "export": "p",
+      "local": "b"
+    },
+    {
+      "module": "results-store.r27NDbgb.js",
+      "export": "c",
+      "local": "x"
+    },
+    {
+      "module": "track.XY3tG1Rm.js",
+      "export": "b",
+      "local": "_e"
+    },
+    {
+      "module": "track.XY3tG1Rm.js",
+      "export": "r",
+      "local": "fe"
+    },
+    {
+      "module": "iq-norm.pHxbKbG9.js",
+      "export": "t",
+      "local": "M"
+    },
+    {
+      "module": "TestPageWrapper.DZMBT9io.js",
+      "export": "T",
+      "local": "Os"
+    },
+    {
+      "module": "results-store.r27NDbgb.js",
+      "export": "s",
+      "local": "$"
+    },
+    {
+      "module": "track.XY3tG1Rm.js",
+      "export": "s",
+      "local": "U"
+    },
+    {
+      "module": "iq-norm.pHxbKbG9.js",
+      "export": "i",
+      "local": "s"
+    },
+    {
+      "module": "track.XY3tG1Rm.js",
+      "export": "g",
+      "local": "ce"
+    },
+    {
+      "module": "results-store.r27NDbgb.js",
+      "export": "d",
+      "local": "E"
+    },
+    {
+      "module": "score-engine.D0Cz8aBt.js",
+      "export": "c",
+      "local": "f"
+    },
+    {
+      "module": "track.XY3tG1Rm.js",
+      "export": "S",
+      "local": "ue"
+    }
+  ],
+  "sampleEdges": [
+    {
+      "source_node_id": "jag_node_d7073e992ebb435b256de60975fb465f253ca638d67aed8d32ff661d4bd68acd",
+      "target_node_id": "jag_node_fb6738254af0b5f62343c81391cb6bf8884ced830432685f767289259c1a74b1",
+      "relation": "imports",
+      "properties": {
+        "kind": "dynamic-import",
+        "specifier": "https://assets.myiqtested.com/_astro/Dial.BGKIzDRy.js",
+        "expression": null,
+        "resolution_mode": "import",
+        "resolved_path": null,
+        "resolution_status": "external"
+      },
+      "evidence": {
+        "authority": "static-relationship-inference",
+        "state": "inferred",
+        "confidence": "high",
+        "artifact": {
+          "available": true,
+          "artifact_id": "art_c265b2d3d87e9703ca77e9d8688e87da25a143c3d0c7517f1bca2ef619c82994",
+          "sha256": "c265b2d3d87e9703ca77e9d8688e87da25a143c3d0c7517f1bca2ef619c82994"
+        },
+        "location": {
+          "available": true,
+          "value": {
+            "kind": "source-range",
+            "source": "TestPageWrapper.DZMBT9io.js",
+            "start": {
+              "line": 2,
+              "column": 28196
+            },
+            "end": {
+              "line": 2,
+              "column": 28304
+            }
+          }
+        },
+        "extractor": {
+          "name": "rea-javascript-artifact-reconstruction",
+          "version": "1",
+          "operation": "map-static-relationship",
+          "executable_sha256": null
+        },
+        "coverage": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_count": null,
+          "limits": []
+        },
+        "limitations": [
+          "Static syntax does not prove that this relationship executes at runtime.",
+          "URL and Node builtin schemes are outside static artifact module resolution."
+        ],
+        "evidence_ids": []
+      },
+      "edge_id": "jag_edge_008eefd96c6c8e5d6f12f5dd3daa13545486b1597cd1fdec2caa0083e976d2ef",
+      "identifier_strategy": {
+        "strategy": "semantic-content-sha256",
+        "stability": "relationship-exact"
+      }
+    },
+    {
+      "source_node_id": "jag_node_d7073e992ebb435b256de60975fb465f253ca638d67aed8d32ff661d4bd68acd",
+      "target_node_id": "jag_node_e143602ae763280db737d7b260c92c7af0de341c30b0829b9fce3022a2a59d3f",
+      "relation": "imports",
+      "properties": {
+        "kind": "dynamic-import",
+        "specifier": "https://assets.myiqtested.com/_astro/FigureQuestion.BV72dRO3.js",
+        "expression": null,
+        "resolution_mode": "import",
+        "resolved_path": null,
+        "resolution_status": "external"
+      },
+      "evidence": {
+        "authority": "static-relationship-inference",
+        "state": "inferred",
+        "confidence": "high",
+        "artifact": {
+          "available": true,
+          "artifact_id": "art_c265b2d3d87e9703ca77e9d8688e87da25a143c3d0c7517f1bca2ef619c82994",
+          "sha256": "c265b2d3d87e9703ca77e9d8688e87da25a143c3d0c7517f1bca2ef619c82994"
+        },
+        "location": {
+          "available": true,
+          "value": {
+            "kind": "source-range",
+            "source": "TestPageWrapper.DZMBT9io.js",
+            "start": {
+              "line": 2,
+              "column": 27549
+            },
+            "end": {
+              "line": 2,
+              "column": 27606
+            }
+          }
+        },
+        "extractor": {
+          "name": "rea-javascript-artifact-reconstruction",
+          "version": "1",
+          "operation": "map-static-relationship",
+          "executable_sha256": null
+        },
+        "coverage": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_count": null,
+          "limits": []
+        },
+        "limitations": [
+          "Static syntax does not prove that this relationship executes at runtime.",
+          "URL and Node builtin schemes are outside static artifact module resolution."
+        ],
+        "evidence_ids": []
+      },
+      "edge_id": "jag_edge_01279157d39224e10661318a88b3b2de98a510b67bcac1aa62a57a9971d9397a",
+      "identifier_strategy": {
+        "strategy": "semantic-content-sha256",
+        "stability": "relationship-exact"
+      }
+    },
+    {
+      "source_node_id": "jag_node_7acf4f988774151299d733feb57359fc3ad1f58079ea6e6d76816a5845ffcbe8",
+      "target_node_id": "jag_node_294f5c17ca882d6d00332f41a947109c56391f7dcfa07ab1d02867d5420f1f0e",
+      "relation": "exposes",
+      "properties": {
+        "module_link_kind": "export",
+        "specifier": null,
+        "imported_name": "x",
+        "imported_path": [],
+        "local_name": "x",
+        "exported_name": "c",
+        "resolved_path": null,
+        "resolution_status": null,
+        "target_file_kind": null,
+        "target_json_status": null
+      },
+      "evidence": {
+        "authority": "static-relationship-inference",
+        "state": "inferred",
+        "confidence": "high",
+        "artifact": {
+          "available": true,
+          "artifact_id": "art_afb1de7a87e2037972486552f7d07da44efbe652a9a54c4dee8c340d9d1fb48e",
+          "sha256": "afb1de7a87e2037972486552f7d07da44efbe652a9a54c4dee8c340d9d1fb48e"
+        },
+        "location": {
+          "available": true,
+          "value": {
+            "kind": "source-range",
+            "source": "results-store.r27NDbgb.js",
+            "start": {
+              "line": 1,
+              "column": 6894
+            },
+            "end": {
+              "line": 1,
+              "column": 6900
+            }
+          }
+        },
+        "extractor": {
+          "name": "rea-javascript-artifact-reconstruction",
+          "version": "1",
+          "operation": "expose-module-export",
+          "executable_sha256": null
+        },
+        "coverage": {
+          "status": "complete",
+          "truncated": false,
+          "omitted_count": 0,
+          "limits": []
+        },
+        "limitations": [
+          "Cross-function mutation and dynamic property resolution remain unknown.",
+          "Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.",
+          "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+          "Return sites include only direct callable returns; nested callable returns remain separate.",
+          "Static syntax does not prove that this relationship executes at runtime.",
+          "Values and aliases were recovered from inert syntax only; no JavaScript was executed."
+        ],
+        "evidence_ids": []
+      },
+      "edge_id": "jag_edge_035e6796a3516e60f6894f3c8d9a2fe0c77ad3354475e6b5fd2b972a09fc39dd",
+      "identifier_strategy": {
+        "strategy": "semantic-content-sha256",
+        "stability": "relationship-exact"
+      }
+    },
+    {
+      "source_node_id": "jag_node_d7073e992ebb435b256de60975fb465f253ca638d67aed8d32ff661d4bd68acd",
+      "target_node_id": "jag_node_3a5fb582630d0de22fe8468b94c271cfd0fbf15c30c3aebd2356d8ffa00c1eb4",
+      "relation": "imports",
+      "properties": {
+        "kind": "dynamic-import",
+        "specifier": "https://assets.myiqtested.com/_astro/form.CmPqa2gX.js",
+        "expression": null,
+        "resolution_mode": "import",
+        "resolved_path": null,
+        "resolution_status": "external"
+      },
+      "evidence": {
+        "authority": "static-relationship-inference",
+        "state": "inferred",
+        "confidence": "high",
+        "artifact": {
+          "available": true,
+          "artifact_id": "art_c265b2d3d87e9703ca77e9d8688e87da25a143c3d0c7517f1bca2ef619c82994",
+          "sha256": "c265b2d3d87e9703ca77e9d8688e87da25a143c3d0c7517f1bca2ef619c82994"
+        },
+        "location": {
+          "available": true,
+          "value": {
+            "kind": "source-range",
+            "source": "TestPageWrapper.DZMBT9io.js",
+            "start": {
+              "line": 2,
+              "column": 28736
+            },
+            "end": {
+              "line": 2,
+              "column": 28832
+            }
+          }
+        },
+        "extractor": {
+          "name": "rea-javascript-artifact-reconstruction",
+          "version": "1",
+          "operation": "map-static-relationship",
+          "executable_sha256": null
+        },
+        "coverage": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_count": null,
+          "limits": []
+        },
+        "limitations": [
+          "Static syntax does not prove that this relationship executes at runtime.",
+          "URL and Node builtin schemes are outside static artifact module resolution."
+        ],
+        "evidence_ids": []
+      },
+      "edge_id": "jag_edge_03991f332085e780dda226dcdf8cd5b7dc1611f9b62a4e8e1241cfafa9eb1068",
+      "identifier_strategy": {
+        "strategy": "semantic-content-sha256",
+        "stability": "relationship-exact"
+      }
+    },
+    {
+      "source_node_id": "jag_node_d7073e992ebb435b256de60975fb465f253ca638d67aed8d32ff661d4bd68acd",
+      "target_node_id": "jag_node_160d032d5ee8a9b3cb2049f7bacb7f34878f2e2db7ed1e58a096027937f25273",
+      "relation": "imports",
+      "properties": {
+        "module_link_kind": "import",
+        "resolution_mode": "import",
+        "specifier": "./attempt-client.38faZUaL.js",
+        "imported_name": "j",
+        "imported_path": [
+          "j"
+        ],
+        "local_name": "An",
+        "exported_name": null,
+        "resolved_path": null,
+        "resolution_status": "not-found",
+        "target_file_kind": null,
+        "target_json_status": null
+      },
+      "evidence": {
+        "authority": "static-relationship-inference",
+        "state": "inferred",
+        "confidence": "low",
+        "artifact": {
+          "available": true,
+          "artifact_id": "art_c265b2d3d87e9703ca77e9d8688e87da25a143c3d0c7517f1bca2ef619c82994",
+          "sha256": "c265b2d3d87e9703ca77e9d8688e87da25a143c3d0c7517f1bca2ef619c82994"
+        },
+        "location": {
+          "available": true,
+          "value": {
+            "kind": "source-range",
+            "source": "TestPageWrapper.DZMBT9io.js",
+            "start": {
+              "line": 2,
+              "column": 680
+            },
+            "end": {
+              "line": 2,
+              "column": 687
+            }
+          }
+        },
+        "extractor": {
+          "name": "rea-javascript-artifact-reconstruction",
+          "version": "1",
+          "operation": "resolve-semantic-module-relationship",
+          "executable_sha256": null
+        },
+        "coverage": {
+          "status": "complete",
+          "truncated": false,
+          "omitted_count": 0,
+          "limits": []
+        },
+        "limitations": [
+          "Cross-function mutation and dynamic property resolution remain unknown.",
+          "Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.",
+          "No extension, directory package, or index candidate exists in the inventoried artifact container.",
+          "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+          "Return sites include only direct callable returns; nested callable returns remain separate.",
+          "Static syntax does not prove that this relationship executes at runtime.",
+          "Values and aliases were recovered from inert syntax only; no JavaScript was executed."
+        ],
+        "evidence_ids": []
+      },
+      "edge_id": "jag_edge_043bfd4a289713e8fbaec57f4fdb35d40ed6406446ea7753e15dfd29b9e6c7a7",
+      "identifier_strategy": {
+        "strategy": "semantic-content-sha256",
+        "stability": "relationship-exact"
+      }
+    }
+  ]
+}

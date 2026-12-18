@@ -1,0 +1,81 @@
+﻿{
+  "evidenceId": "ev_13365d9da53ee0233ce44f05a3e2301815e32518ad9e163faa0732df5da0937d",
+  "operation": "analyze_javascript_application",
+  "subject": {
+    "name": "rea-core",
+    "digest": {
+      "sha256": "099ac4fe5eb6a2c612dcc55671c3405ac3cb7b007d1dc777c73415aad3cbb7a8"
+    },
+    "local_path": "D:\\IQ test website\\.analysis\\rea-core",
+    "format": "directory",
+    "architecture": null
+  },
+  "normalizedKeys": [
+    "input_path",
+    "format",
+    "root_artifact_sha256",
+    "inventory_manifest_id",
+    "inventory_graph_sha256",
+    "integrity_contradictions",
+    "graph",
+    "summary",
+    "statistics",
+    "limitations",
+    "semantic_graph"
+  ],
+  "graph": {
+    "schema": "JavaScriptApplicationGraph",
+    "nodeCount": 160,
+    "edgeCount": 406,
+    "rootNodeIds": [
+      "jag_node_21c6734b3d99e3a25e36cda8350e4c4d28657e6302742b0edb2c6f5e60ca4a74"
+    ]
+  },
+  "semanticGraph": {
+    "schema": "JavaScriptSemanticRelationGraph",
+    "nodeCount": 12592
+  },
+  "limitationCount": 6,
+  "limitations": [
+    "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+    "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+    "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated."
+  ],
+  "summary": {
+    "browser_windows": 0,
+    "explicit_web_preferences": 0,
+    "preload_entrypoints": 0,
+    "context_bridge_apis": 0,
+    "exposed_api_members": 0,
+    "ipc": {
+      "operations": 0,
+      "literal_channels": 0,
+      "dynamic_channel_operations": 0,
+      "renderer_transmissions": 0,
+      "renderer_listeners": 0,
+      "main_handlers": 0,
+      "paired_renderer_transmissions": 0,
+      "ambiguous_renderer_transmissions": 0,
+      "unpaired_literal_renderer_transmissions": 0
+    },
+    "sender_validation_observations": 0,
+    "utility_processes": 0,
+    "resolved_utility_entrypoints": 0,
+    "native_addon_bindings": 0,
+    "resolved_native_addon_bindings": 0
+  },
+  "statistics": {
+    "relevant_files": 6,
+    "nested_asar_containers": 0,
+    "text_bytes_read": 72874,
+    "invalid_utf8_files": 0,
+    "parsed_javascript_files": 6,
+    "skipped_javascript_files": 0,
+    "visited_ast_nodes": 19145,
+    "findings": 394,
+    "modules": 0,
+    "parse_failures": 0
+  }
+}

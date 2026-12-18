@@ -1,0 +1,1 @@
+const e={"number.missing":"？に入る数は何ですか？"},n={hint:"？に入る数を入力してください。",series:"数列",blank:"欠けている数",answer:"あなたの答え",placeholder:"数を入力",done:"完了",clear:"クリア",empty:"先に数を入力してください。",invalid:"整数を数字だけで入力してください（先頭のマイナス記号は使えます）。"},s={prompts:e,ui:n};export{s as default,e as prompts,n as ui};

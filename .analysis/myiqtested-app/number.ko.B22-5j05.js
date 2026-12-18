@@ -1,0 +1,1 @@
+const e={"number.missing":"물음표 자리에 들어갈 숫자는 무엇일까요?"},n={hint:"물음표 자리에 들어갈 숫자를 입력하세요.",series:"수열",blank:"빠진 숫자",answer:"내 답",placeholder:"숫자 입력",done:"완료",clear:"지우기",empty:"먼저 숫자를 입력하세요.",invalid:"정수를 숫자로만 입력하세요(앞에 마이너스 기호는 넣어도 돼요)."},s={prompts:e,ui:n};export{s as default,e as prompts,n as ui};
