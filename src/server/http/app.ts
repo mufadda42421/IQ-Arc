@@ -1,17 +1,17 @@
 import { resolve } from "node:path";
 import express, { type Express, type NextFunction, type Request, type Response } from "express";
 import helmet from "helmet";
-import type { ApiFailure, PublicQuestionSet } from "../../shared/types.js";
-import type { QuestionSet } from "../domain/question-set.js";
-import { toPublicQuestion } from "../domain/question-set.js";
-import { ConfigurationError, UnknownQuestionError, scoreAttempt } from "../domain/scoring.js";
+import type { ApiFailure, PublicQuestionSet } from "../../shared/types.ts";
+import type { QuestionSet } from "../domain/question-set.ts";
+import { toPublicQuestion } from "../domain/question-set.ts";
+import { ConfigurationError, UnknownQuestionError, scoreAttempt } from "../domain/scoring.ts";
 import {
   createRateLimit,
   InMemoryRateLimitStore,
   type RateLimitStore,
-} from "../middleware/rate-limit.js";
-import type { AttemptRepository } from "../repositories/attempt-repository.js";
-import { createAttemptSchema } from "./contracts.js";
+} from "../middleware/rate-limit.ts";
+import type { AttemptRepository } from "../repositories/attempt-repository.ts";
+import { createAttemptSchema } from "./contracts.ts";
 
 export interface Clock {
   now(): Date;

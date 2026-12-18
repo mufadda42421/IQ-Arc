@@ -3,8 +3,8 @@ import type {
   DomainBreakdown,
   IqRange,
   QuestionDomain,
-} from "../../shared/types.js";
-import type { QuestionSet } from "./question-set.js";
+} from "../../shared/types.ts";
+import type { QuestionSet } from "./question-set.ts";
 
 export interface AnswerInput {
   questionId: string;

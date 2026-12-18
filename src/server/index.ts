@@ -1,8 +1,8 @@
 import "dotenv/config";
 import { resolve } from "node:path";
-import { createApp } from "./http/app.js";
-import { e2eQuestionSet, questionSet } from "./data/question-bank.js";
-import { SqliteAttemptRepository } from "./repositories/sqlite-attempt-repository.js";
+import { createApp } from "./http/app.ts";
+import { e2eQuestionSet, questionSet } from "./data/question-bank.ts";
+import { SqliteAttemptRepository } from "./repositories/sqlite-attempt-repository.ts";
 
 const port = parsePositiveInteger(process.env.PORT, 8787);
 const trustProxyHops = parseNonNegativeInteger(process.env.TRUST_PROXY_HOPS, 0);

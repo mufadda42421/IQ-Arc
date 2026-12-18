@@ -30,13 +30,13 @@ npm run start             # serves API + built client at http://127.0.0.1:8787
 
 All configuration is environment-only. `.env` is git-ignored; commit only `.env.example`.
 
-| Variable           | Default                        | Purpose                                                                |
-| ------------------ | ------------------------------ | ---------------------------------------------------------------------- |
-| `PORT`             | `8787`                         | HTTP port. The server binds to `127.0.0.1`.                            |
-| `NODE_ENV`         | `development`                  | Set to `production` to serve `dist/client` from the API server.        |
-| `TRUST_PROXY_HOPS` | `0`                            | Number of trusted reverse-proxy hops. Keep `0` when exposed directly.  |
-| `DATABASE_PATH`    | `data/attempts.sqlite`         | SQLite database path. Use `:memory:` for ephemeral runs.               |
-| `QUESTION_SET`     | `iq-arc-v1`                    | Set to `e2e` for the deterministic two-question Playwright fixture.    |
+| Variable           | Default                | Purpose                                                               |
+| ------------------ | ---------------------- | --------------------------------------------------------------------- |
+| `PORT`             | `8787`                 | HTTP port. The server binds to `127.0.0.1`.                           |
+| `NODE_ENV`         | `development`          | Set to `production` to serve `dist/client` from the API server.       |
+| `TRUST_PROXY_HOPS` | `0`                    | Number of trusted reverse-proxy hops. Keep `0` when exposed directly. |
+| `DATABASE_PATH`    | `data/attempts.sqlite` | SQLite database path. Use `:memory:` for ephemeral runs.              |
+| `QUESTION_SET`     | `iq-arc-v1`            | Set to `e2e` for the deterministic two-question Playwright fixture.   |
 
 No email or SMTP configuration is required. The certificate is generated entirely in the browser.
 
