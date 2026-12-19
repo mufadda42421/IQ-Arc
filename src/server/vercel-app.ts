@@ -1,6 +1,6 @@
-import { questionSet } from "./data/question-bank.ts";
-import { createApp } from "./http/app.ts";
-import { InMemoryAttemptRepository } from "./repositories/in-memory-attempt-repository.ts";
+import { questionSet } from "./data/question-bank.js";
+import { createApp } from "./http/app.js";
+import { InMemoryAttemptRepository } from "./repositories/in-memory-attempt-repository.js";
 
 /**
  * Builds the Express app used by the Vercel serverless function.

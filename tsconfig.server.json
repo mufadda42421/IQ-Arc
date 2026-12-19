@@ -13,9 +13,7 @@
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
     "resolveJsonModule": true,
-    "types": ["node"],
-    "allowImportingTsExtensions": true,
-    "rewriteRelativeImportExtensions": true
+    "types": ["node"]
   },
   "include": ["src/server/**/*.ts", "src/shared/**/*.ts"],
   "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]

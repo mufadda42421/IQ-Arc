@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
-import { questionSet } from "./data/question-bank.ts";
-import { createVercelApp } from "./vercel-app.ts";
+import { questionSet } from "./data/question-bank.js";
+import { createVercelApp } from "./vercel-app.js";
 
 describe("Vercel serverless app", () => {
   it("serves health and question set data", async () => {

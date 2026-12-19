@@ -1,4 +1,4 @@
-import type { PublicQuestion, QuestionDomain, QuestionVisual } from "../../shared/types.ts";
+import type { PublicQuestion, QuestionDomain, QuestionVisual } from "../../shared/types.js";
 
 export interface Question {
   id: string;

@@ -1,4 +1,4 @@
-import type { AttemptRecord, AttemptRepository } from "./attempt-repository.ts";
+import type { AttemptRecord, AttemptRepository } from "./attempt-repository.js";
 
 export class InMemoryAttemptRepository implements AttemptRepository {
   readonly #attempts = new Map<string, AttemptRecord>();

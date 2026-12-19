@@ -1,8 +1,8 @@
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import type { AttemptResult } from "../../shared/types.ts";
-import type { AttemptRecord, AttemptRepository } from "./attempt-repository.ts";
+import type { AttemptResult } from "../../shared/types.js";
+import type { AttemptRecord, AttemptRepository } from "./attempt-repository.js";
 
 interface AttemptRow {
   attempt_id: string;

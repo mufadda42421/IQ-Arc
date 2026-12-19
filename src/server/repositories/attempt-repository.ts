@@ -1,4 +1,4 @@
-import type { AttemptResult } from "../../shared/types.ts";
+import type { AttemptResult } from "../../shared/types.js";
 
 export interface AttemptRecord {
   attemptId: string;

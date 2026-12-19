@@ -1,3 +1,3 @@
-import { createVercelApp } from "../src/server/vercel-app.ts";
+import { createVercelApp } from "../src/server/vercel-app.js";
 
 export default createVercelApp();
