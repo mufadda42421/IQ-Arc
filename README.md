@@ -47,7 +47,7 @@ No email, SMTP, or third-party API configuration is required. The certificate is
 | `npm run dev`                   | Runs the API (`tsx watch`) and Vite dev server together.                   |
 | `npm run build`                 | Builds the client (`dist/client`) and compiles the server (`dist/server`). |
 | `npm run start`                 | Runs the compiled server.                                                  |
-| `npm run typecheck`             | Type-checks client and server TypeScript projects.                         |
+| `npm run typecheck`             | Type-checks client, server, and Vercel API TypeScript projects.            |
 | `npm run lint`                  | ESLint with zero warnings allowed.                                         |
 | `npm run format`                | Prettier write.                                                            |
 | `npm run format:check`          | Prettier check.                                                            |
@@ -127,8 +127,12 @@ The certificate is composed in `src/client/features/results/certificate.ts`:
 
 ### Data and Session Storage
 
-- **SQLite** (`data/attempts.sqlite` by default, WAL mode): `attempts` stores each attempt's result JSON keyed by `attempt_id`.
+- **SQLite** (`data/attempts.sqlite` by default, WAL mode): `attempts` stores each attempt's result JSON keyed by `attempt_id` in local and single-server deployments.
 - **Browser `sessionStorage`**: key `iq-arc-session-v1` restores an in-progress quiz or last result for the current tab only.
+
+### Vercel Deployment
+
+`vercel.json` builds the Vite client into `dist/client` and rewrites non-`/api` paths to `/index.html` so SPA deep links resolve. The API runs as three Node functions in `api/` (`health.ts`, `questions.ts`, and `attempts.ts`) built on the same Express app as the local server. Because serverless instances have an ephemeral filesystem, they use the in-memory attempt repository instead of SQLite. Scoring is deterministic and stays server-authoritative, so a retried attempt produces the same result from any instance; attempts are not persisted across cold starts. `/api/*` paths are excluded from the SPA fallback so missing API routes return the JSON `NOT_FOUND` envelope.
 
 ### Rate Limiting
 
@@ -149,7 +153,7 @@ npm run test:e2e
 
 Current evidence (last full run):
 
-- **Vitest:** 14 files, 105 tests passing; coverage 98.2% statements, 93.52% branches, 99.05% functions, 98.16% lines. Exclusions: `src/client/main.tsx`, `src/client/test-setup.ts`, `src/server/index.ts`, `src/server/data/**`, `src/shared/types.ts`, and test files.
+- **Vitest:** 15 files, 108 tests passing; coverage 98.21% statements, 93.52% branches, 99.06% functions, 98.16% lines. Exclusions: `src/client/main.tsx`, `src/client/test-setup.ts`, `src/server/index.ts`, `src/server/data/**`, `src/shared/types.ts`, and test files.
 - **Playwright:** 8 tests passing across Chromium and Mobile Chrome (free flow and instant result, certificate controls with no email inputs, blank-name rejection without download, named PNG certificate download).
 - **Visual QA:** `scripts/visual-check.mjs` passed on 375×812, 768×1024, and 1440×900 with zero horizontal overflow, zero clipped elements, zero `backdrop-filter` usage, aligned page containers, visible keyboard focus, certificate preview name update, no email inputs, no console errors, and reduced-motion compliance. Screenshots are in `docs/screenshots/`.
 - **Dependencies:** `npm audit --omit=dev` reports 0 vulnerabilities; `npm audit` reports 0 vulnerabilities.

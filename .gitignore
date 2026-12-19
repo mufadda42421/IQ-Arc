@@ -6,6 +6,7 @@ node_modules/
 /test-results/
 /.e2e-artifacts/
 /.analysis/rea-report.json
+/.vercel/
 .env
 .env.*
 !.env.example

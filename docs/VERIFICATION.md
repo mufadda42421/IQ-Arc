@@ -4,19 +4,19 @@ Environment: Windows, Node.js v24.21.0, npm 11.19.0. Final validation was run af
 
 ## Final Results
 
-| Check                    | Command                                        | Result                                                                                        |
-| ------------------------ | ---------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Formatting               | `npm run format:check`                         | PASS — "All matched files use Prettier code style!"                                           |
-| Lint                     | `npm run lint`                                 | PASS — 0 errors, 0 warnings (`--max-warnings 0`)                                              |
-| Type check               | `npm run typecheck`                            | PASS — client and server projects                                                             |
-| Unit/integration tests   | `npm run test:coverage`                        | PASS — 14 files, **105/105 tests**, 0 skipped                                                 |
-| Coverage                 | (same run, V8)                                 | PASS — **98.2% statements, 93.52% branches, 99.05% functions, 98.16% lines** (thresholds 80%) |
-| Production build         | `npm run build`                                | PASS — client (`dist/client`) and server (`dist/server`) built                                |
-| End-to-end tests         | `npm run test:e2e`                             | PASS — **8/8** Playwright tests across Chromium and Mobile Chrome                             |
-| Visual QA                | `node scripts/visual-check.mjs`                | PASS — "Visual QA checks passed." on 375×812, 768×1024, 1440×900                              |
-| Dependency audit         | `npm audit` and `npm audit --omit=dev`         | PASS — 0 vulnerabilities                                                                      |
-| HTTP headers smoke check | `Invoke-WebRequest` against production on 8790 | PASS — 200 OK with Helmet CSP, `X-Frame-Options: SAMEORIGIN`, `nosniff`, no `X-Powered-By`    |
-| Server shutdown          | Port check after QA                            | PASS — ports 5173, 8787, and 8790 are not listening                                           |
+| Check                    | Command                                        | Result                                                                                         |
+| ------------------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Formatting               | `npm run format:check`                         | PASS — "All matched files use Prettier code style!"                                            |
+| Lint                     | `npm run lint`                                 | PASS — 0 errors, 0 warnings (`--max-warnings 0`)                                               |
+| Type check               | `npm run typecheck`                            | PASS — client, server, and Vercel API projects                                                 |
+| Unit/integration tests   | `npm run test:coverage`                        | PASS — 15 files, **108/108 tests**, 0 skipped                                                  |
+| Coverage                 | (same run, V8)                                 | PASS — **98.21% statements, 93.52% branches, 99.06% functions, 98.16% lines** (thresholds 80%) |
+| Production build         | `npm run build`                                | PASS — client (`dist/client`) and server (`dist/server`) built                                 |
+| End-to-end tests         | `npm run test:e2e`                             | PASS — **8/8** Playwright tests across Chromium and Mobile Chrome                              |
+| Visual QA                | `node scripts/visual-check.mjs`                | PASS — "Visual QA checks passed." on 375×812, 768×1024, 1440×900                               |
+| Dependency audit         | `npm audit` and `npm audit --omit=dev`         | PASS — 0 vulnerabilities                                                                       |
+| HTTP headers smoke check | `Invoke-WebRequest` against production on 8790 | PASS — 200 OK with Helmet CSP, `X-Frame-Options: SAMEORIGIN`, `nosniff`, no `X-Powered-By`     |
+| Server shutdown          | Port check after QA                            | PASS — ports 5173, 8787, and 8790 are not listening                                            |
 
 ## Coverage Detail
 
@@ -24,11 +24,11 @@ Environment: Windows, Node.js v24.21.0, npm 11.19.0. Final validation was run af
 
 | Area      | Statements       | Branches         | Functions        | Lines            |
 | --------- | ---------------- | ---------------- | ---------------- | ---------------- |
-| All files | 98.2% (548/558)  | 93.52% (231/247) | 99.05% (105/106) | 98.16% (534/544) |
+| All files | 98.21% (549/559) | 93.52% (231/247) | 99.06% (106/107) | 98.16% (535/545) |
 | Client    | 97.93% (331/338) | 93.63% (147/157) | 98.33% (59/60)   | 97.89% (325/332) |
-| Server    | 98.64% (217/220) | 93.33% (84/90)   | 100% (46/46)     | 98.58% (209/212) |
+| Server    | 98.64% (218/221) | 93.33% (84/90)   | 100% (47/47)     | 98.59% (210/213) |
 
-Figures are computed from the final `coverage/coverage-summary.json`. Server tests cover request validation, IRT scoring and confidence-range edges, rate-limit behavior, repositories (memory and SQLite), and static serving without exposing answer keys or difficulties. Client tests cover the landing/test/result state flow, session restore, question visuals, certificate name validation and filename sanitization, Canvas 2D drawing (including name fit-to-width and bundled-font loading), PNG rendering failures, and the download trigger via a stubbed browser URL/anchor layer. The scoring suite was written test-first against the IRT expectations and verified failing before `scoring.ts` was replaced.
+Figures are computed from the final `coverage/coverage-summary.json`. Server tests cover request validation, IRT scoring and confidence-range edges, rate-limit behavior, repositories (memory and SQLite), static serving without exposing answer keys or difficulties, and the Vercel serverless app's health/questions/attempts routes, deterministic replay, validation errors, and unknown-route handling. Client tests cover the landing/test/result state flow, session restore, question visuals, certificate name validation and filename sanitization, Canvas 2D drawing (including name fit-to-width and bundled-font loading), PNG rendering failures, and the download trigger via a stubbed browser URL/anchor layer. The scoring suite was written test-first against the IRT expectations and verified failing before `scoring.ts` was replaced.
 
 ## End-to-End Tests
 
@@ -81,6 +81,7 @@ Final run result: `Visual QA checks passed.` across all three viewports with zer
 - `src/server/http/contracts.ts`: attempt payloads use `.strict()` objects; attempt IDs must be UUIDs, option indexes are bounded integers, duplicate question IDs are rejected, and answer arrays are capped to the set size.
 - `src/client/features/results/certificate.ts`: names are validated for printable characters, control characters are rejected, filenames strip illegal path characters (`<>:"/\|?*`), and no name or certificate data is transmitted or persisted server-side.
 - `src/server/repositories/*`: SQLite writes use parameterized statements; the database file stays outside the client bundle and is git-ignored.
+- `src/server/vercel-app.ts` and `api/*.ts`: the Vercel functions reuse the hardened Express app with an in-memory attempt repository and `trustProxyHops: 1`; `vercel.json` excludes `/api/*` from the SPA rewrite and avoids SQLite on the serverless filesystem.
 - `src/server/index.ts`: server binds to `127.0.0.1`, production static serving is gated on `NODE_ENV=production`, and shutdown closes the database.
 - `src/server/middleware/rate-limit.ts`: in-memory map bounded to 10,000 keys; expired keys pruned at capacity before oldest-key eviction; invalid capacities rejected.
 - `.env.example` contains no real secrets; `.env`, `.env.*` (except `.env.example`), and `data/` are in `.gitignore`.
@@ -90,12 +91,16 @@ Final run result: `Visual QA checks passed.` across all three viewports with zer
 
 ### 1. Multi-instance deployment
 
-SQLite and the in-memory rate-limit store are single-process designs. Multi-replica hosting would need a shared database and shared rate-limit store (or gateway limits). The server also binds to loopback and expects a TLS reverse proxy for public traffic.
+SQLite and the in-memory rate-limit store are single-process designs. Multi-replica hosting would need a shared database and shared rate-limit store (or gateway limits). The server also binds to loopback and expects a TLS reverse proxy for public traffic. On Vercel, serverless instances use the in-memory attempt repository (attempts are not persisted across cold starts) and the in-memory rate-limiter is per-instance.
 
-### 2. Psychometric calibration
+### 2. Vercel serverless validation
+
+`vercel.json`, `api/*.ts`, and `src/server/vercel-app.ts` pass local typechecking, lint, unit/integration tests, and production build, and the functions bundle cleanly with esbuild for Node. An actual `vercel build` or production deployment could not be run from this environment because the Vercel CLI is not authenticated; verify `/api/health`, `/api/questions`, `/api/attempts`, and SPA deep links against the deployed URL after Vercel redeploys from `master`.
+
+### 3. Psychometric calibration
 
 Question difficulties are expert-set logits, and the prior is a generic standard normal distribution. The estimates and confidence ranges are educational illustrations on a short online test, not clinically normed scores.
 
-### 3. Certificate verification
+### 4. Certificate verification
 
 The downloaded certificate is an unverified, self-downloaded keepsake rendered in the browser. It is not a credential that a third party can validate, and its rendering depends on browser Canvas 2D support.
