@@ -21,7 +21,8 @@ src/client/
 ├── styles.css                    Tokens, layout, components, responsive rules
 └── features/
     ├── quiz/Quiz.tsx             Question rendering, answer selection, progress, Back
-    ├── results/Result.tsx        Score orbit (IQ + 95% range), metric tiles, domain bars, email form
+    ├── results/Result.tsx        Score orbit (IQ + 95% range), metric tiles, domain bars, certificate panel
+    ├── results/certificate.ts    Name normalization/validation, Canvas 2D renderer, PNG download
     └── questions/QuestionVisual.tsx  Rotation and matrix visual renderers
 ```
 
@@ -30,7 +31,7 @@ src/client/
 1. **Landing:** explains the test, shows a sample result card and three feature pillars (free, private, fair), and introduces the four domains. The primary CTA starts the test.
 2. **Loading:** fetches `GET /api/questions` with a retry path on failure.
 3. **Quiz:** keeps a `Record<questionId, optionIndex>`. Selecting an option records the answer and auto-advances after a short beat; the last question submits. Progress persists to `sessionStorage` after each answer.
-4. **Result:** receives the server-scored result, clears quiz progress, stores the result in `sessionStorage`, and renders the dashboard. The optional email form posts to `/api/attempts/:id/email` and shows pending, success, retryable failure, and non-retryable failure states.
+4. **Result:** receives the server-scored result, clears quiz progress, stores the result in `sessionStorage`, and renders the dashboard. The certificate panel validates a 1–48 character printable name, previews it live, and downloads a client-rendered PNG named `IQ-Arc-Certificate-<name>.png`; validation, browser-support, and render failures show a status message without hiding the score.
 
 On reload, `App.tsx` lazily restores a stored quiz (if the active question set is still valid) or a stored result.
 
@@ -44,10 +45,10 @@ Motion is short and functional; `prefers-reduced-motion` disables transitions an
 
 ```
 src/server/
-├── index.ts                          Env parsing, DB path, mailer selection, listen/shutdown
+├── index.ts                          Env parsing, DB path, listen/shutdown
 ├── http/
 │   ├── app.ts                        Express app, middleware, routes, error handler
-│   └── contracts.ts                  Zod schemas for attempts and email requests
+│   └── contracts.ts                  Zod schemas for attempt requests
 ├── domain/
 │   ├── question-set.ts               QuestionSet type (with server-only difficulty) and public projection
 │   └── scoring.ts                    IRT-style ability estimate, IQ range/SE, percentile, domain breakdown
@@ -55,18 +56,11 @@ src/server/
 │   ├── question-bank.ts              Active 24-question set and E2E fixture set
 │   └── questions/{logical,verbal,numerical,spatial}.ts  6 calibrated questions each
 ├── middleware/rate-limit.ts          Fixed-window limiter with bounded store
-├── repositories/
-│   ├── attempt-repository.ts         Repository and record interfaces
-│   ├── sqlite-attempt-repository.ts  Persistent implementation
-│   └── in-memory-attempt-repository.ts  Test implementation
-└── services/
-    ├── email-service.ts              Text + HTML message composition, recipient hashing, error mapping
-    ├── mailer.ts                     Mailer interface (optional html) and MailerError kinds
-    ├── nodemailer-mailer.ts          Gmail/SMTP transport, unconfigured fallback, verifySmtpConnection
-    ├── smtp-config.ts                SMTP environment parsing with Gmail defaults
-    └── memory-mailer.ts              Capturing transport for tests and visual QA
+└── repositories/
+    ├── attempt-repository.ts         Repository and record interfaces
+    ├── sqlite-attempt-repository.ts  Persistent implementation
+    └── in-memory-attempt-repository.ts  Test implementation
 scripts/
-├── email-check.ts                    `npm run email:check` — verifies SMTP credentials without sending
 └── visual-check.mjs                  Responsive/visual Playwright QA
 ```
 
@@ -75,7 +69,7 @@ scripts/
 1. `helmet()` security headers and disabled `X-Powered-By`.
 2. `express.json({ limit: "32kb" })`.
 3. General `/api` rate limit (60 requests/minute/IP).
-4. Route-level rate limits on attempts and email.
+4. Route-level rate limit on attempts.
 5. API routes.
 6. JSON 404 for unknown `/api/*` paths.
 7. Static client files and HTML fallback when a client directory is configured.
@@ -88,7 +82,6 @@ scripts/
 - `attemptId` must be a UUID.
 - `questionSetId` must match the active set.
 - `answers` is a non-empty array of `{ questionId, selectedOption }` with `selectedOption` an integer from 0 to 3, at most the number of questions, and no duplicate `questionId`.
-- Email requests require a valid address (3–254 chars) with no CR/LF characters.
 
 Unknown fields are rejected by `.strict()`. Unknown question IDs are rejected during scoring. A mismatched question-set ID returns `409 QUESTION_SET_CONFLICT`.
 
@@ -129,54 +122,42 @@ CREATE TABLE IF NOT EXISTS attempts (
   result_json TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
-
-CREATE TABLE IF NOT EXISTS email_deliveries (
-  attempt_id TEXT NOT NULL,
-  recipient_key TEXT NOT NULL,
-  sent_at TEXT NOT NULL,
-  PRIMARY KEY (attempt_id, recipient_key)
-);
 ```
 
 - WAL journal mode and a 5-second busy timeout are set on open.
 - Attempt creation uses `createIfAbsent`, so retries with the same `attemptId` return the existing result with status 200 instead of double-scoring.
-- Email deduplication keys on `(attemptId, SHA-256(normalized recipient))`; the plaintext recipient is never stored.
 - `SqliteAttemptRepository` creates the parent directory when needed and exposes `close()` for graceful shutdown.
 
-### Email Delivery
+### Certificate Generation
 
-- `EmailService` sends a multipart message: a plain-text body and a branded HTML body (`<!DOCTYPE html>`, ink header, lime accuracy tile, stats grid, optional domain profile, disclaimer). Every dynamic value interpolated into the HTML — including the display name, attempt ID, and completion timestamp — is HTML-escaped; the plain-text part carries the raw values. The copy reports the estimated IQ with its 95% range, standard error, percentile, and domain profile.
-- `smtpConfigFromEnv` parses `SMTP_*`/`MAIL_FROM*` variables (Gmail defaults, tolerant port parsing) for both `src/server/index.ts` and the `email:check` script.
-- `createNodemailerMailer` returns an `UnconfiguredMailer` when host, user, or password is missing. Sending then raises `MailerError("configuration")`, which maps to `503 EMAIL_NOT_CONFIGURED` and is non-retryable.
-- SMTP `EAUTH` failures map to `EMAIL_AUTH_FAILED` (non-retryable, 503).
-- Other transport failures map to `EMAIL_TEMPORARY_FAILURE` (retryable, 502); the client keeps the score visible and offers a retry.
-- Timeouts (connection, greeting, socket) are capped at 10 seconds.
-- `verifySmtpConnection` opens the same transport and calls Nodemailer's `verify()` without sending mail; missing credentials raise `MailerError("configuration")` before any socket is opened. `npm run email:check` runs it and prints a safe diagnostic, exiting non-zero on failure.
-- Successful sends return `202` with `{ status: "sent", deduplicated: false }`; replays for the same attempt and recipient return `202` with `deduplicated: true` without sending again.
+- `Result.tsx` renders a certificate panel with a labeled name input, live preview card, status region, and download button. The input is limited to 48 characters and validated against blank, control-character, and oversized values.
+- `certificate.ts` normalizes names (trim, collapse inner whitespace), builds a sanitized filename (`IQ-Arc-Certificate-<name>.png`, falling back to `Candidate` when nothing safe remains), and formats the completion date in UTC.
+- `drawCertificate` paints a 1600×1131 px Canvas 2D design with the bundled Space Grotesk and Instrument Serif fonts, ink/paper surfaces, lime, coral, and blue accents, and the test-taker's name alongside the estimated IQ, 95% range, accuracy, percentile, date, and attempt prefix. Long names shrink until they fit the printable width.
+- `renderCertificatePng` waits for the bundled fonts when available, rejects invalid names before touching the canvas, and rejects when the browser lacks 2D canvas or blob output.
+- `downloadCertificate` creates a PNG blob, opens an object URL, clicks a temporary anchor with the `download` filename, and revokes the URL. No certificate data is sent to the server.
 
 ### Rate Limiting
 
-`createRateLimit` uses a fixed-window counter keyed by scope and key (IP, recipient hash, or a shared account key). Failures return HTTP 429 with `Retry-After` and the standard error envelope. `InMemoryRateLimitStore` defaults to 10,000 keys, deletes expired keys at capacity before evicting the oldest key, and validates its capacity argument.
+`createRateLimit` uses a fixed-window counter keyed by scope and key (IP or another scope key). Failures return HTTP 429 with `Retry-After` and the standard error envelope. `InMemoryRateLimitStore` defaults to 10,000 keys, deletes expired keys at capacity before evicting the oldest key, and validates its capacity argument.
 
 Because the store lives in process memory, limits reset on restart and are not shared between replicas. Production deployments with multiple instances should move these limits to a shared store or the reverse proxy.
 
 ### Configuration and Shutdown
 
-`src/server/index.ts` loads `.env` via `dotenv`, reads configuration with safe integer fallbacks, defaults to the Gmail sender `jaorawalamufaddal7@gmail.com`, builds SMTP settings through `smtpConfigFromEnv`, selects the memory transport when `MAIL_TRANSPORT=memory`, and serves `dist/client` only when `NODE_ENV=production`. `SIGINT` and `SIGTERM` close the HTTP server and then the database. The server always binds to `127.0.0.1`.
+`src/server/index.ts` loads `.env` via `dotenv`, reads configuration with safe integer fallbacks (`PORT`, `TRUST_PROXY_HOPS`, `DATABASE_PATH`, `QUESTION_SET`), serves `dist/client` only when `NODE_ENV=production`, and requires no mail or external-service credentials. `SIGINT` and `SIGTERM` close the HTTP server and then the database. The server always binds to `127.0.0.1`.
 
 ## Error Handling Summary
 
-| Condition                        | Status | Code                                         | Retryable |
-| -------------------------------- | ------ | -------------------------------------------- | --------- |
-| Invalid request body/params      | 400    | `VALIDATION_ERROR`                           | No        |
-| Malformed JSON                   | 400    | `INVALID_JSON`                               | No        |
-| Body over 32 KB                  | 413    | `PAYLOAD_TOO_LARGE`                          | No        |
-| Unknown question / stale set     | 409    | `QUESTION_SET_CONFLICT`                      | No        |
-| Question set misconfigured       | 503    | `TEST_NOT_CONFIGURED`                        | No        |
-| Unknown attempt for email        | 404    | `ATTEMPT_NOT_FOUND`                          | No        |
-| Email not configured / auth fail | 503    | `EMAIL_NOT_CONFIGURED` / `EMAIL_AUTH_FAILED` | No        |
-| Temporary SMTP failure           | 502    | `EMAIL_TEMPORARY_FAILURE`                    | Yes       |
-| Rate limit exceeded              | 429    | `RATE_LIMITED`                               | Yes       |
-| Unexpected server error          | 500    | `INTERNAL_ERROR`                             | Yes       |
+| Condition                    | Status | Code                    | Retryable |
+| ---------------------------- | ------ | ----------------------- | --------- |
+| Invalid request body/params  | 400    | `VALIDATION_ERROR`      | No        |
+| Malformed JSON               | 400    | `INVALID_JSON`          | No        |
+| Body over 32 KB              | 413    | `PAYLOAD_TOO_LARGE`     | No        |
+| Unknown question / stale set | 409    | `QUESTION_SET_CONFLICT` | No        |
+| Question set misconfigured   | 503    | `TEST_NOT_CONFIGURED`   | No        |
+| Rate limit exceeded          | 429    | `RATE_LIMITED`          | Yes       |
+| Unexpected server error      | 500    | `INTERNAL_ERROR`        | Yes       |
+
+Client-side certificate failures (blank or invalid name, unsupported browser, canvas render failure) are handled in the result panel with accessible status or alert messages; they never trigger a server request.
 
 Unexpected errors are logged server-side with only the error message; clients receive a generic message.

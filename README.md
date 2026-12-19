@@ -5,7 +5,7 @@ A free, original, 24-question reasoning test with instant results and a download
 - **Landing page:** editorial-technical layout with a sample result card, three feature pillars, and a clear free-test CTA; solid ink surfaces, lime/coral/blue accents, sharp borders, zero glass effects.
 - **Test flow:** 24 questions (6 each across logical, verbal, numerical, and spatial reasoning), roughly 8 minutes, auto-advance on selection, keyboard accessible.
 - **Results:** instant score, estimated IQ range, percentile, per-domain breakdown, and a downloadable certificate with the test-taker's name.
-- **Free end to end:** the full test and results never require an email address, account, or payment.
+- **Free end to end:** the full test, results, and certificate never require an email address, account, or payment.
 
 > Results are educational estimates, not clinical assessments.
 
@@ -38,7 +38,7 @@ All configuration is environment-only. `.env` is git-ignored; commit only `.env.
 | `DATABASE_PATH`    | `data/attempts.sqlite` | SQLite database path. Use `:memory:` for ephemeral runs.              |
 | `QUESTION_SET`     | `iq-arc-v1`            | Set to `e2e` for the deterministic two-question Playwright fixture.   |
 
-No email or SMTP configuration is required. The certificate is generated entirely in the browser.
+No email, SMTP, or third-party API configuration is required. The certificate is generated entirely in the browser.
 
 ## Scripts
 
@@ -68,14 +68,14 @@ src/
 │   ├── styles.css          Responsive editorial-technical design system
 │   └── features/
 │       ├── quiz/           Question flow and auto-advance
-│       ├── results/        Score, percentile, domain breakdown, certificate download
+│       ├── results/        Score, percentile, domain breakdown, certificate renderer/download
 │       └── questions/      Spatial rotation/matrix visuals
 ├── server/                 Express 5 + TypeScript API
 │   ├── index.ts            Env config, SQLite setup, shutdown
 │   ├── http/app.ts         Routes, validation, Helmet, rate limits, static serving
 │   ├── http/contracts.ts   Zod request schemas
 │   ├── domain/             Question-set mapping and server-side scoring
-│   ├── data/               24-question bank (answer keys live server-side only)
+│   ├── data/               24-question bank (answer keys and difficulties live server-side only)
 │   ├── middleware/         Bounded in-memory rate limiter
 │   └── repositories/       SQLite and in-memory attempt stores
 ├── shared/types.ts         Shared public API and result types
@@ -85,19 +85,18 @@ scripts/
 
 ### Request Flow
 
-1. `GET /api/questions` returns the public question set. Correct answers are stripped out.
+1. `GET /api/questions` returns the public question set. Correct answers and item difficulties are stripped out.
 2. The client generates a UUID `attemptId` and keeps progress in `sessionStorage` so a refresh does not lose answers.
 3. `POST /api/attempts` validates the payload with Zod, scores it on the server, and persists it in SQLite. Repeating the same `attemptId` returns the stored result idempotently instead of creating a duplicate.
-4. The client renders the result dashboard immediately. The test-taker can enter their name and download a high-resolution PNG certificate generated entirely in the browser — no server call or email needed.
+4. The client renders the result dashboard immediately. The test-taker can enter a name and download a 1600×1131 PNG certificate generated entirely in the browser with Canvas 2D — no server call, account, or email needed.
 
 ### API
 
-| Method | Path                             | Notes                                                                                                                                  |
-| ------ | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `GET`  | `/api/health`                    | Liveness plus active question-set id.                                                                                                  |
-| `GET`  | `/api/questions`                 | Public question set; never includes `correctOption`.                                                                                   |
-| `POST` | `/api/attempts`                  | Idempotent scoring. `201` on create, `200` on replay, `400` invalid body, `409` stale question set.                                    |
-| `POST` | `/api/attempts/:attemptId/email` | `202` on send or deduplicated replay; `404` unknown attempt; `502` retryable SMTP failure; `503` email not configured or auth failure. |
+| Method | Path             | Notes                                                                                               |
+| ------ | ---------------- | --------------------------------------------------------------------------------------------------- |
+| `GET`  | `/api/health`    | Liveness plus active question-set id.                                                               |
+| `GET`  | `/api/questions` | Public question set; never includes `correctOption` or `difficulty`.                                |
+| `POST` | `/api/attempts`  | Idempotent scoring. `201` on create, `200` on replay, `400` invalid body, `409` stale question set. |
 
 Responses use a consistent envelope: `{ "success": true, "data": ... }` or `{ "success": false, "error": { "code", "message", "retryable" } }`.
 
@@ -117,16 +116,24 @@ All scoring happens in `src/server/domain/scoring.ts` and uses an item-response-
 
 The estimated IQ and 95% confidence range are transparent educational estimates derived from a short online test, not clinical or psychometric norms. Short tests and inconsistent response patterns widen the range automatically.
 
+### Certificate
+
+The certificate is composed in `src/client/features/results/certificate.ts`:
+
+- **Input handling:** names are trimmed and collapsed to single spaces, must be 1–48 printable characters with no control characters, and are validated again at download time.
+- **Rendering:** Canvas 2D draws a 1600×1131 px editorial design (ink frame, paper interior, lime/coral/blue accents, bundled Space Grotesk and Instrument Serif fonts) with the name, estimated IQ, 95% range, accuracy score, percentile, completion date, and short attempt ID. Long names shrink to fit the printable width.
+- **Download:** the canvas becomes an `image/png` blob, is downloaded through a temporary object URL that is revoked afterwards, and is named `IQ-Arc-Certificate-<sanitized-name>.png` (falling back to `Candidate` if the sanitized name is empty).
+- **Privacy:** nothing about the certificate leaves the page; no name, email, or image is sent to or stored by the server.
+
 ### Data and Session Storage
 
-- **SQLite** (`data/attempts.sqlite` by default, WAL mode): `attempts` stores each attempt's result JSON; `email_deliveries` stores `(attempt_id, recipient_key, sent_at)` for per-recipient deduplication.
+- **SQLite** (`data/attempts.sqlite` by default, WAL mode): `attempts` stores each attempt's result JSON keyed by `attempt_id`.
 - **Browser `sessionStorage`**: key `iq-arc-session-v1` restores an in-progress quiz or last result for the current tab only.
 
 ### Rate Limiting
 
 - `/api/*`: 60 requests/minute per IP.
 - `POST /api/attempts`: 30 requests/minute per IP.
-- `POST /api/attempts/:id/email`: 5 requests/hour per IP, 3 requests/hour per recipient hash, and 100 requests/day across the process.
 - The in-memory store is bounded to 10,000 keys, pruning expired entries before evicting the oldest key. For multi-instance deployments, replace it with a shared store or enforce limits at the gateway.
 
 ## Testing and QA
@@ -142,9 +149,9 @@ npm run test:e2e
 
 Current evidence (last full run):
 
-- **Vitest:** 16 files, 143 tests passing; coverage 97.39% statements, 93.82% branches, 100% functions, 97.32% lines. Exclusions: `src/client/main.tsx`, `src/client/test-setup.ts`, `src/server/index.ts`, `src/server/data/**`, `src/shared/types.ts`, and test files.
-- **Playwright:** 6 tests passing across Chromium and Mobile Chrome (free flow, retryable email failure without hiding the score, successful optional email delivery).
-- **Visual QA:** `scripts/visual-check.mjs` passed on 375×812, 768×1024, and 1440×900 with zero horizontal overflow, zero clipped elements, zero `backdrop-filter` usage, aligned page containers, visible keyboard focus, no console errors, and reduced-motion compliance. Screenshots are in `docs/screenshots/`.
+- **Vitest:** 14 files, 105 tests passing; coverage 98.2% statements, 93.52% branches, 99.05% functions, 98.16% lines. Exclusions: `src/client/main.tsx`, `src/client/test-setup.ts`, `src/server/index.ts`, `src/server/data/**`, `src/shared/types.ts`, and test files.
+- **Playwright:** 8 tests passing across Chromium and Mobile Chrome (free flow and instant result, certificate controls with no email inputs, blank-name rejection without download, named PNG certificate download).
+- **Visual QA:** `scripts/visual-check.mjs` passed on 375×812, 768×1024, and 1440×900 with zero horizontal overflow, zero clipped elements, zero `backdrop-filter` usage, aligned page containers, visible keyboard focus, certificate preview name update, no email inputs, no console errors, and reduced-motion compliance. Screenshots are in `docs/screenshots/`.
 - **Dependencies:** `npm audit --omit=dev` reports 0 vulnerabilities; `npm audit` reports 0 vulnerabilities.
 
 See [docs/VERIFICATION.md](docs/VERIFICATION.md) for the full verification log and gaps, and [docs/REVERSE-ENGINEERING.md](docs/REVERSE-ENGINEERING.md) for the REA findings that informed the build.
@@ -153,18 +160,17 @@ See [docs/VERIFICATION.md](docs/VERIFICATION.md) for the full verification log a
 
 - Helmet sets a strict Content-Security-Policy, HSTS, `X-Content-Type-Options: nosniff`, frame denial, referrer policy, and cross-origin policies. `X-Powered-By` is disabled.
 - JSON request bodies are capped at 32 KB; malformed JSON returns `400` and oversized payloads return `413`.
-- Zod schemas are strict: unknown fields are rejected, option indexes are bounded, duplicate question IDs are rejected, and email recipients reject header-control characters.
-- Answer keys, SMTP credentials, and SQLite files never reach the client.
-- Email failures return fixed, generic messages. Raw SMTP or stack details are only written to server logs.
-- Secrets exist only in environment variables; `.env`, `.env.*` (except `.env.example`), and `data/` are git-ignored.
+- Zod schemas are strict: unknown fields are rejected, option indexes are bounded, and duplicate question IDs are rejected.
+- Answer keys, item difficulties, and SQLite files never reach the client.
+- The certificate is rendered client-side on a same-origin canvas; the entered name is validated for printable characters and never transmitted.
+- Secrets, if introduced for hosting, exist only in environment variables; `.env`, `.env.*` (except `.env.example`), and `data/` are git-ignored.
 - The server binds to `127.0.0.1`; put it behind a TLS-terminating reverse proxy for public deployment and set `TRUST_PROXY_HOPS` to match only the proxies you control.
 
 ## Known Limitations
 
-- **Live Gmail delivery is unverified.** No `SMTP_PASS` was configured in this environment, so real delivery to a mailbox has not been observed and `npm run email:check` was only verified in its unconfigured state (it exits non-zero with a clear message). The email UI, success path (memory transport), retryable failure path, HTML/text composition and escaping, and mailer unit tests are verified. Add a Gmail App Password, run `npm run email:check`, and retry the optional email on a real result to confirm live delivery.
 - **Rate limiting is process-local.** It is suitable for a single-instance deployment; use a shared store for horizontal scaling.
 - **SQLite is single-node storage.** Fine for a single server; move to a network database before running multiple replicas.
-- **Not a Git repository.** The workspace has no `.git` directory, so there is no commit history or remote state.
+- **Browser-generated certificate.** Download requires a browser with Canvas 2D `toBlob` support and blocks the download button with a clear error when the browser cannot render the image.
 - **Informational estimate only.** The IQ, confidence range, and percentile figures are derived from performance on a short online test for education and entertainment, not clinical or psychometric norms. Question difficulties are expert-calibrated, not normed on a population sample.
 
 ## Documentation
