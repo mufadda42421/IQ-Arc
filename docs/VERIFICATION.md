@@ -4,19 +4,20 @@ Environment: Windows, Node.js v24.21.0, npm 11.19.0. Final validation was run af
 
 ## Final Results
 
-| Check                    | Command                                        | Result                                                                                         |
-| ------------------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Formatting               | `npm run format:check`                         | PASS — "All matched files use Prettier code style!"                                            |
-| Lint                     | `npm run lint`                                 | PASS — 0 errors, 0 warnings (`--max-warnings 0`)                                               |
-| Type check               | `npm run typecheck`                            | PASS — client, server, and Vercel API projects                                                 |
-| Unit/integration tests   | `npm run test:coverage`                        | PASS — 15 files, **108/108 tests**, 0 skipped                                                  |
-| Coverage                 | (same run, V8)                                 | PASS — **98.21% statements, 93.52% branches, 99.06% functions, 98.16% lines** (thresholds 80%) |
-| Production build         | `npm run build`                                | PASS — client (`dist/client`) and server (`dist/server`) built                                 |
-| End-to-end tests         | `npm run test:e2e`                             | PASS — **8/8** Playwright tests across Chromium and Mobile Chrome                              |
-| Visual QA                | `node scripts/visual-check.mjs`                | PASS — "Visual QA checks passed." on 375×812, 768×1024, 1440×900                               |
-| Dependency audit         | `npm audit` and `npm audit --omit=dev`         | PASS — 0 vulnerabilities                                                                       |
-| HTTP headers smoke check | `Invoke-WebRequest` against production on 8790 | PASS — 200 OK with Helmet CSP, `X-Frame-Options: SAMEORIGIN`, `nosniff`, no `X-Powered-By`     |
-| Server shutdown          | Port check after QA                            | PASS — ports 5173, 8787, and 8790 are not listening                                            |
+| Check                    | Command                                             | Result                                                                                         |
+| ------------------------ | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Formatting               | `npm run format:check`                              | PASS — "All matched files use Prettier code style!"                                            |
+| Lint                     | `npm run lint`                                      | PASS — 0 errors, 0 warnings (`--max-warnings 0`)                                               |
+| Type check               | `npm run typecheck`                                 | PASS — client, server, and Vercel API projects                                                 |
+| Unit/integration tests   | `npm run test:coverage`                             | PASS — 15 files, **108/108 tests**, 0 skipped                                                  |
+| Coverage                 | (same run, V8)                                      | PASS — **98.21% statements, 93.52% branches, 99.06% functions, 98.16% lines** (thresholds 80%) |
+| Production build         | `npm run build`                                     | PASS — client (`dist/client`) and server (`dist/server`) built                                 |
+| End-to-end tests         | `npm run test:e2e`                                  | PASS — **8/8** Playwright tests across Chromium and Mobile Chrome                              |
+| Visual QA                | `node scripts/visual-check.mjs`                     | PASS — "Visual QA checks passed." on 375×812, 768×1024, 1440×900                               |
+| Dependency audit         | `npm audit` and `npm audit --omit=dev`              | PASS — 0 vulnerabilities                                                                       |
+| HTTP headers smoke check | `Invoke-WebRequest` against production on 8790      | PASS — 200 OK with Helmet CSP, `X-Frame-Options: SAMEORIGIN`, `nosniff`, no `X-Powered-By`     |
+| Production Vercel smoke  | HTTP probes against `https://iq-arc-two.vercel.app` | PASS — APIs, SPA deep links, and JSON error envelopes verified live (see below)                |
+| Server shutdown          | Port check after QA                                 | PASS — ports 5173, 8787, and 8790 are not listening                                            |
 
 ## Coverage Detail
 
@@ -40,6 +41,25 @@ Figures are computed from the final `coverage/coverage-summary.json`. Server tes
 4. Filling "Ada Lovelace" updates the live preview, downloads a file named `IQ-Arc-Certificate-Ada-Lovelace.png`, shows the downloaded status message, and keeps the score visible.
 
 Both Chromium (desktop) and Mobile Chrome run all four tests.
+
+## Vercel Production Verification
+
+Verified live at `https://iq-arc-two.vercel.app/` after pushing commit `18df8ee` (auto-deployed from `master`):
+
+| Probe                                 | Expected                               | Observed                                                                                       |
+| ------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `GET /api/health`                     | 200 JSON                               | `200 application/json` — `{"success":true,"data":{"status":"ok","questionSetId":"iq-arc-v1"}}` |
+| `GET /api/questions`                  | 200 JSON, 24 public questions, no keys | `200 application/json` — 24 questions; fields `id,domain,prompt,options` only                  |
+| `POST /api/attempts` (valid)          | 201 JSON result                        | `201 application/json` — score, correct count, IQ estimate/range, percentile, domains          |
+| `POST /api/attempts` (same payload)   | 200 and identical result               | `200 application/json` — byte-for-byte identical result JSON                                   |
+| `POST /api/attempts` (empty answers)  | 400 `VALIDATION_ERROR`                 | `400 application/json` — `VALIDATION_ERROR`                                                    |
+| `POST /api/attempts` (stale set)      | 409 `QUESTION_SET_CONFLICT`            | `409 application/json` — `QUESTION_SET_CONFLICT`                                               |
+| `POST /api/attempts` (malformed JSON) | 400 `INVALID_JSON`                     | `400 application/json` — `INVALID_JSON`                                                        |
+| `GET /api/not-a-route`                | 404 JSON `NOT_FOUND`                   | `404 application/json` — `{"success":false,"error":{"code":"NOT_FOUND",...}}`                  |
+| `GET /`                               | 200 SPA HTML                           | `200 text/html` — root element and hashed Vite asset script present                            |
+| `GET /results/demo-deep-link`         | 200 SPA HTML, same document as `/`     | `200 text/html` — identical body to `/`                                                        |
+
+The first Vercel deployment of the API functions returned `500 FUNCTION_INVOCATION_FAILED` because the server sources used explicit `.ts` relative import extensions that the Vercel Node function builder left unresolved at runtime. Switching server and `api/` relative imports to `.js` extensions (and removing `allowImportingTsExtensions` / `rewriteRelativeImportExtensions` from `tsconfig.server.json`) resolved the failure; adding `api/[...path].ts` provides the JSON `NOT_FOUND` envelope for unmapped API paths.
 
 ## Visual QA
 
@@ -93,9 +113,9 @@ Final run result: `Visual QA checks passed.` across all three viewports with zer
 
 SQLite and the in-memory rate-limit store are single-process designs. Multi-replica hosting would need a shared database and shared rate-limit store (or gateway limits). The server also binds to loopback and expects a TLS reverse proxy for public traffic. On Vercel, serverless instances use the in-memory attempt repository (attempts are not persisted across cold starts) and the in-memory rate-limiter is per-instance.
 
-### 2. Vercel serverless validation
+### 2. Vercel serverless behavior
 
-`vercel.json`, `api/*.ts`, and `src/server/vercel-app.ts` pass local typechecking, lint, unit/integration tests, and production build, and the functions bundle cleanly with esbuild for Node. An actual `vercel build` or production deployment could not be run from this environment because the Vercel CLI is not authenticated; verify `/api/health`, `/api/questions`, `/api/attempts`, and SPA deep links against the deployed URL after Vercel redeploys from `master`.
+Production endpoints, error envelopes, and SPA deep links were verified live on `https://iq-arc-two.vercel.app/` (see [Vercel Production Verification](#vercel-production-verification)). Remaining serverless constraints: attempts and rate-limit counters are per instance and reset on cold starts; deeper unmapped paths such as `/api/health/extra` return Vercel's plain-text platform 404 rather than the JSON envelope; and `/api` without a trailing slash matches the SPA rewrite. Re-run the production probes after future Vercel or `@vercel/node` builder changes.
 
 ### 3. Psychometric calibration
 

@@ -132,7 +132,7 @@ The certificate is composed in `src/client/features/results/certificate.ts`:
 
 ### Vercel Deployment
 
-`vercel.json` builds the Vite client into `dist/client` and rewrites non-`/api` paths to `/index.html` so SPA deep links resolve. The API runs as three Node functions in `api/` (`health.ts`, `questions.ts`, and `attempts.ts`) built on the same Express app as the local server. Because serverless instances have an ephemeral filesystem, they use the in-memory attempt repository instead of SQLite. Scoring is deterministic and stays server-authoritative, so a retried attempt produces the same result from any instance; attempts are not persisted across cold starts. `/api/*` paths are excluded from the SPA fallback so missing API routes return the JSON `NOT_FOUND` envelope.
+`vercel.json` builds the Vite client into `dist/client` and rewrites non-`/api` paths to `/index.html` so SPA deep links resolve. The API runs as Node functions in `api/` (`health.ts`, `questions.ts`, `attempts.ts`, plus the `[...path].ts` catch-all) built on the same Express app as the local server; server-side relative imports use explicit `.js` extensions so Node ESM and the Vercel function builder resolve the TypeScript sources correctly. Because serverless instances have an ephemeral filesystem, they use the in-memory attempt repository instead of SQLite. Scoring is deterministic and stays server-authoritative, so a retried attempt produces the same result from any instance; attempts are not persisted across cold starts. `/api/*` paths are excluded from the SPA fallback, and unmatched API routes handled by the catch-all function return the JSON `NOT_FOUND` envelope.
 
 ### Rate Limiting
 
